@@ -117,8 +117,9 @@ var I18N_DATA = {
     // ---- Aktiviti ----
     "aktiviti.header": "Aktiviti <span>Masjid</span>",
     "jadual.title": "Jadual <span>Kuliah</span>",
-    "jadual.sub": "Jadual kuliah Ogos & September 2026 - semua kuliah selepas solat Maghrib, kecuali Khamis (Kuliah Dhuha pagi).",
+    "jadual.sub": "Jadual kuliah Disember 2026 - semua kuliah selepas solat Maghrib, kecuali Khamis (Kuliah Dhuha pagi).",
     "jadual.note": "Semua kuliah selepas solat Maghrib, kecuali Khamis (Kuliah Dhuha pagi). Jadual boleh berubah - sila rujuk pengumuman rasmi masjid atau Facebook page untuk pengesahan.",
+    "jadual.tiada": "Tiada kuliah",
     "siaran.title": "Siaran <span>Media</span>",
     "siaran.sub": "Ikuti siaran, video dan pengumuman terkini masjid.",
     "siaran.fb.title": "Ikuti Facebook Rasmi Masjid Bandar Labis",
@@ -424,8 +425,9 @@ var I18N_DATA = {
     // ---- Aktiviti ----
     "aktiviti.header": "Mosque <span>Activities</span>",
     "jadual.title": "Lecture <span>Schedule</span>",
-    "jadual.sub": "Lecture schedule for August & September 2026 - all lectures after Maghrib prayers, except Thursdays (morning Dhuha lecture).",
+    "jadual.sub": "Lecture schedule for December 2026 - all lectures after Maghrib prayers, except Thursdays (morning Dhuha lecture).",
     "jadual.note": "All lectures after Maghrib prayers, except Thursdays (morning Dhuha lecture). Schedule is subject to change - please refer to the mosque's official announcements or Facebook page for confirmation.",
+    "jadual.tiada": "No lecture",
     "siaran.title": "Media <span>Broadcasts</span>",
     "siaran.sub": "Follow the mosque's latest broadcasts, videos and announcements.",
     "siaran.fb.title": "Follow the Official Facebook of Masjid Bandar Labis",

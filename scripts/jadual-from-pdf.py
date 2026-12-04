@@ -19,7 +19,7 @@ Logik:
    "MINGGU n" dalam PDF (yang kedudukannya tidak konsisten).
  - Hari Ahad..Sabtu dipetakan ke nama BM.
  - Penceramah & tajuk dipecahkan pada kurungan '(' TERAKHIR.
- - Baris tanpa penceramah (tarikh sahaja) => null (tiada kuliah).
+ - Baris tanpa penceramah (tarikh sahaja) => ["<hari>"] (tiada kuliah, tarikh tetap dipaparkan).
  - "KULIAH DHUHA PAGI"  => penanda masa Dhuha (true), selain itu Maghrib (false).
 """
 import sys, re, datetime, argparse, os
@@ -133,7 +133,7 @@ def build_js(rows):
         lines.append("        rows: [")
         for dt, day_bm, spk, top, dhuha in items:
             if spk is None:
-                lines.append("          null,")
+                lines.append('          ["%d"],' % dt.day)
             else:
                 # pesan ringkas di stderr untuk semakan manual
                 print("  %02d/%02d %-7s %s (%s)" % (dt.day, month, day_bm, spk, top), file=sys.stderr)

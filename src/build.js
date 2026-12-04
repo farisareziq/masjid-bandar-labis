@@ -817,7 +817,7 @@ const JADUAL_KULIAH = [
       {
         label: "Minggu 2", tarikh: "8 - 14 Disember",
         rows: [
-          null,
+          ["8"],
           ["9", "Rabu", false, "Imam Daerah Segamat", "Tajuk Khas"],
           ["10", "Khamis", true, "Ust. Norizam bin Suradi", "Kuliah Dhuha Pagi"],
           ["11", "Jumaat", false, "As-Sheikh Kadi Daerah Segamat", "Tajuk Khas"],
@@ -841,7 +841,7 @@ const JADUAL_KULIAH = [
       {
         label: "Minggu 4", tarikh: "22 - 28 Disember",
         rows: [
-          null,
+          ["22"],
           ["23", "Rabu", false, "Ust. Muhd Syahmi Wahiduddin bin Hasnol Hadi", "Fekh & Tasauf"],
           ["24", "Khamis", true, "Ust. Norizam bin Suradi", "Kuliah Dhuha Pagi"],
           ["25", "Jumaat", false, "As-Sheikh Kadi Daerah Segamat", "Tajuk Khas"],
@@ -854,7 +854,7 @@ const JADUAL_KULIAH = [
         label: "Minggu 5", tarikh: "29 - 31 Disember",
         rows: [
           ["29", "Selasa", false, "Ust. Wan Ismail bin Wan Dagang", "Tafsir Al-Quran"],
-          null,
+          ["30"],
           ["31", "Khamis", true, "Ust. Norizam bin Suradi", "Kuliah Dhuha Pagi"],
         ],
       },
@@ -895,6 +895,14 @@ function jadualKuliahHtml() {
       var weekRows = w.rows
         .map(function (r) {
           if (!r) return "";
+          if (r && r.length === 1) {
+            return (
+              "<tr class=\"row-nokuliah\">" +
+              "<td>" + esc(r[0]) + "</td>" +
+              "<td colspan=\"4\"><em data-i18n=\"jadual.tiada\">Tiada kuliah</em></td>" +
+              "</tr>"
+            );
+          }
           var masa = r[2]
             ? '<span data-i18n="jadual.masa.dhuha">Dhuha Pagi</span>'
             : '<span data-i18n="jadual.masa.maghrib">Selepas Maghrib</span>';
