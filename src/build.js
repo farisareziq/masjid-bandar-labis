@@ -800,71 +800,10 @@ function fbFeedBlock(extraClass) {
    ============================================================ */
 const JADUAL_KULIAH = [
   {
-    bulan: "Ogos 2026",
+    bulan: "Disember 2026",
     minggu: [
       {
-        label: "Minggu 1", tarikh: "1 - 7 Ogos",
-        rows: [
-          ["1", "Sabtu", false, "Ust. Khairul Anuar bin Isnin", "Zakat, Fekah, Wakaf"],
-          ["2", "Ahad", false, "Ust. Muhamad Syafie bin Bachok", "Bab Akidah"],
-          ["3", "Isnin", false, "Imam Bertugas", "Ratib Al-Attas"],
-          ["4", "Selasa", false, "Ust. Wan Ismail bin Wan Dagang", "Tafsir Al-Quran"],
-          ["5", "Rabu", false, "Ust. Muhd Syahmi Wahiduddin bin Hasnol Hadi", "Fekh & Tasauf"],
-          ["6", "Khamis", true, "Ust. Norizam bin Suradi", "Kuliah Dhuha Pagi"],
-          ["7", "Jumaat", false, "As-Sheikh Kadi Daerah Segamat", "Tajuk Khas"],
-        ],
-      },
-      {
-        label: "Minggu 2", tarikh: "8 - 14 Ogos",
-        rows: [
-          ["8", "Sabtu", false, "As-Sheikh Haji Nasri bin Rahman", "Risalah Tauhid"],
-          ["9", "Ahad", false, "Ust. Abdul Hadi bin Mohamed Suhaimi", "Hadis"],
-          ["10", "Isnin", false, "Imam Bertugas", "Ratib Al-Attas"],
-          null,
-          ["12", "Rabu", false, "Imam Daerah Segamat", "Tajuk Khas"],
-          ["13", "Khamis", true, "Ust. Norizam bin Suradi", "Kuliah Dhuha Pagi"],
-          ["14", "Jumaat", false, "As-Sheikh Kadi Daerah Segamat", "Tajuk Khas"],
-        ],
-      },
-      {
-        label: "Minggu 3", tarikh: "15 - 21 Ogos",
-        rows: [
-          ["15", "Sabtu", false, "Ust. Khairul Anuar bin Isnin", "Zakat, Fekah, Wakaf"],
-          ["16", "Ahad", false, "Ust. Muhamad Syafie bin Bachok", "Bab Akidah"],
-          ["17", "Isnin", false, "Imam Bertugas", "Ratib Al-Attas"],
-          ["18", "Selasa", false, "Ust. Wan Ismail bin Wan Dagang", "Tafsir Al-Quran"],
-          ["19", "Rabu", false, "Ust. Solihin bin Abd Rahman", "Feqah"],
-          ["20", "Khamis", true, "Ust. Norizam bin Suradi", "Kuliah Dhuha Pagi"],
-          ["21", "Jumaat", false, "As-Sheikh Kadi Daerah Segamat", "Tajuk Khas"],
-        ],
-      },
-      {
-        label: "Minggu 4", tarikh: "22 - 28 Ogos",
-        rows: [
-          ["22", "Sabtu", false, "As-Sheikh Haji Nasri bin Rahman", "Risalah Tauhid"],
-          ["23", "Ahad", false, "Ust. Abdul Hadi bin Mohamed Suhaimi", "Hadis"],
-          ["24", "Isnin", false, "Imam Bertugas", "Ratib Al-Attas"],
-          null,
-          ["26", "Rabu", false, "Ust. Muhd Syahmi Wahiduddin bin Hasnol Hadi", "Fekh & Tasauf"],
-          ["27", "Khamis", true, "Ust. Norizam bin Suradi", "Kuliah Dhuha Pagi"],
-          ["28", "Jumaat", false, "As-Sheikh Kadi Daerah Segamat", "Tajuk Khas"],
-        ],
-      },
-      {
-        label: "Minggu 5", tarikh: "29 - 31 Ogos",
-        rows: [
-          null,
-          null,
-          ["31", "Isnin", false, "Imam Bertugas", "Ratib Al-Attas"],
-        ],
-      },
-    ],
-  },
-  {
-    bulan: "September 2026",
-    minggu: [
-      {
-        label: "Minggu 1", tarikh: "1 - 7 September",
+        label: "Minggu 1", tarikh: "1 - 7 Disember",
         rows: [
           ["1", "Selasa", false, "Ust. Wan Ismail bin Wan Dagang", "Tafsir Al-Quran"],
           ["2", "Rabu", false, "Ust. Muhd Syahmi Wahiduddin bin Hasnol Hadi", "Fekh & Tasauf"],
@@ -876,7 +815,7 @@ const JADUAL_KULIAH = [
         ],
       },
       {
-        label: "Minggu 2", tarikh: "8 - 14 September",
+        label: "Minggu 2", tarikh: "8 - 14 Disember",
         rows: [
           null,
           ["9", "Rabu", false, "Imam Daerah Segamat", "Tajuk Khas"],
@@ -888,7 +827,7 @@ const JADUAL_KULIAH = [
         ],
       },
       {
-        label: "Minggu 3", tarikh: "15 - 21 September",
+        label: "Minggu 3", tarikh: "15 - 21 Disember",
         rows: [
           ["15", "Selasa", false, "Ust. Wan Ismail bin Wan Dagang", "Tafsir Al-Quran"],
           ["16", "Rabu", false, "Ust. Solihin bin Abd Rahman", "Feqah"],
@@ -900,7 +839,7 @@ const JADUAL_KULIAH = [
         ],
       },
       {
-        label: "Minggu 4", tarikh: "22 - 28 September",
+        label: "Minggu 4", tarikh: "22 - 28 Disember",
         rows: [
           null,
           ["23", "Rabu", false, "Ust. Muhd Syahmi Wahiduddin bin Hasnol Hadi", "Fekh & Tasauf"],
@@ -912,10 +851,11 @@ const JADUAL_KULIAH = [
         ],
       },
       {
-        label: "Minggu 5", tarikh: "29 - 30 September",
+        label: "Minggu 5", tarikh: "29 - 31 Disember",
         rows: [
           ["29", "Selasa", false, "Ust. Wan Ismail bin Wan Dagang", "Tafsir Al-Quran"],
           null,
+          ["31", "Khamis", true, "Ust. Norizam bin Suradi", "Kuliah Dhuha Pagi"],
         ],
       },
     ],
