@@ -155,7 +155,9 @@ for (const file of htmlFiles) {
   }
 
   // ---- 3. Tiada skrip inline (CSP script-src 'self') ----
-  const inlineScript = /<script(?![^>]*src=)[^>]*>/g;
+  // Pengecualian: JSON-LD (application/ld+json) BUKAN skrip laku (data sahaja)
+  // dan selamat di bawah CSP script-src 'self'.
+  const inlineScript = /<script(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>/g;
   if (inlineScript.test(content)) {
     errors.push(name + ": terdapat <script> inline (langgar CSP script-src 'self')");
   }

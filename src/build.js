@@ -183,6 +183,35 @@ function iconSvg(name, size) {
 /* ============================================================
    TEMPLAT LAMAN
    ============================================================ */
+// Structured data (schema.org) untuk hasil carian Google yang lebih kaya.
+function masjidSchema() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "PlaceOfWorship",
+    "additionalType": "https://schema.org/Mosque",
+    "name": CONFIG.siteName,
+    "url": "https://" + CONFIG.customDomain + "/",
+    "logo": "https://" + CONFIG.customDomain + "/images/logo.png",
+    "image": "https://" + CONFIG.customDomain + "/images/og-image.jpg",
+    "description": "Laman rasmi Masjid Bandar Labis, Segamat, Johor. Waktu solat, aktiviti, perkhidmatan dan maklumat sumbangan.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jalan Muar",
+      "addressLocality": "Labis",
+      "postalCode": "85300",
+      "addressRegion": "Johor",
+      "addressCountry": "MY"
+    },
+    "areaServed": "Daerah Segamat, Johor",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": CONFIG.admin + " (JAINJ)"
+    },
+    "sameAs": [CONFIG.facebookUrl, CONFIG.tiktokUrl]
+  };
+  return JSON.stringify(data, null, 2);
+}
+
 function head(title, description, canonicalUrl, titleKey) {
   return (
     "<!DOCTYPE html>\n" +
@@ -196,10 +225,21 @@ function head(title, description, canonicalUrl, titleKey) {
       ? '<link rel="canonical" href="' + canonicalUrl + '">\n' +
         '<meta property="og:url" content="' + canonicalUrl + '">\n'
       : "") +
+    '<meta property="og:site_name" content="' + CONFIG.siteName + '">\n' +
     '<meta property="og:title" content="' + title + '">\n' +
     '<meta property="og:description" content="' + description + '">\n' +
     '<meta property="og:type" content="website">\n' +
     '<meta property="og:locale" content="ms_MY">\n' +
+    // Imej pratonton kongsi (Facebook/WhatsApp/X): 1200x630
+    '<meta property="og:image" content="https://' + CONFIG.customDomain + '/images/og-image.jpg">\n' +
+    '<meta property="og:image:width" content="1200">\n' +
+    '<meta property="og:image:height" content="630">\n' +
+    '<meta property="og:image:alt" content="' + CONFIG.siteName + ' \u2014 Laman Rasmi">\n' +
+    // Twitter / X Card
+    '<meta name="twitter:card" content="summary_large_image">\n' +
+    '<meta name="twitter:title" content="' + title + '">\n' +
+    '<meta name="twitter:description" content="' + description + '">\n' +
+    '<meta name="twitter:image" content="https://' + CONFIG.customDomain + '/images/og-image.jpg">\n' +
     // Content-Security-Policy: hadkan sumber skrip/style/gambar/fetch
     '<meta http-equiv="Content-Security-Policy" content="' +
     "default-src 'self'; " +
@@ -213,9 +253,13 @@ function head(title, description, canonicalUrl, titleKey) {
     "base-uri 'self'; " +
     "frame-ancestors 'self'" +
     '">\n' +
-    // Favicon: guna logo masjid (images/logo.png)
-    '<link rel="icon" type="image/png" href="images/logo.png?v=' + assetVersion("images/logo.png") + '">\n' +
-    '<link rel="apple-touch-icon" href="images/logo.png?v=' + assetVersion("images/logo.png") + '">\n' +
+    // Favicon: set berbilang saiz + fallback .ico di root
+    '<link rel="icon" href="favicon.ico" sizes="any">\n' +
+    '<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=' + assetVersion("images/favicon-32.png") + '">\n' +
+    '<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=' + assetVersion("images/favicon-16.png") + '">\n' +
+    '<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=' + assetVersion("images/apple-touch-icon.png") + '">\n' +
+    // Preload stylesheet utama untuk paparan lebih pantas
+    '<link rel="preload" href="css/style.css?v=' + assetVersion("css/style.css") + '" as="style">\n' +
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
     '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n' +
@@ -351,6 +395,7 @@ function page(opts) {
     '<script src="js/i18n.js?v=' + assetVersion("js/i18n.js") + '" defer></script>\n' +
     '<script src="js/main.js?v=' + assetVersion("js/main.js") + '" defer></script>\n' +
     scripts +
+    (opts.schema ? '<script type="application/ld+json">\n' + opts.schema + '\n</script>\n' : "") +
     "</body>\n</html>\n"
   );
 }
@@ -547,6 +592,7 @@ function buildIndex() {
       active: "index",
       body: body,
       prayer: true,
+      schema: masjidSchema(),
     })
   );
 }
@@ -1487,6 +1533,10 @@ console.log("Salin aset statik...");
 copyDir(path.join(ROOT, "css"), path.join(DIST, "css"));
 copyDir(path.join(ROOT, "js"), path.join(DIST, "js"));
 copyDir(path.join(ROOT, "images"), path.join(DIST, "images"));
+// Salin favicon.ico ke root dist (fallback pelayar lama)
+if (fs.existsSync(path.join(ROOT, "favicon.ico"))) {
+  fs.copyFileSync(path.join(ROOT, "favicon.ico"), path.join(DIST, "favicon.ico"));
+}
 
 // Fail CNAME untuk domain khas (GitHub Pages)
 write("CNAME", CONFIG.customDomain + "\n");
