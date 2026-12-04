@@ -685,7 +685,8 @@ tbody tr:hover { background: rgba(255, 253, 208, 0.09); }
   color: var(--black);
 }
 .jadual-bulan:first-of-type { margin-top: 4px; }
-.row-nokuliah td { color: rgba(255, 253, 208, 0.45); font-style: italic; }
+.row-nokuliah td { color: rgba(12, 12, 12, 0.45); font-style: italic; }
+.section--dark .row-nokuliah td { color: rgba(255, 253, 208, 0.5); }
 .week-row td {
   background: var(--black-2);
   color: var(--yellow);
